@@ -5,29 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bliss Tours & Travels daybook</title>
 <meta name="claude:search" content="A daybook web app for a travel agency that records air, rail and other bookings with PNR, passenger, sector, ticket and airline, the net cost to the supplier, the net price from the customer and the margin, plus customer receipts and payments to suppliers or expenses, shared by the whole team through a Google Sheet. Shows totals, supplier balances and cash, GPay and bank transfer summaries, and exports to CSV. Looks like a crisp engineering datasheet with a cobalt title strip.">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#fdf9ee">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e9ecf7);--mut:light-dark(#5a6078,#9aa2c0);
- --zone:light-dark(#eef2ff,#131a33);--line:light-dark(#d6ddf5,#26304f);--cob:#1240e0;--cobt:light-dark(#1240e0,#7d9bff);
+ --zone:light-dark(#eef2ff,#131a33);--line:light-dark(#d6ddf5,#26304f);--cob:#0d2b6e;--cobt:light-dark(#0d2b6e,#8fb0ff);--gold:#c99a2e;--head:light-dark(#fdf9ee,#0d1530);
  --neg:light-dark(#c0262d,#ff7b81);--pos:light-dark(#0f7a3d,#5fd58d);--card:light-dark(#fff,#0f1426)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
 .scroll{overflow-x:auto}[hidden]{display:none!important}
-header{background:var(--cob);color:#fff}
+header{background:var(--head);color:var(--cobt);border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:clamp(56px,8vw,76px);width:auto;flex:none}
 .in{max-width:1240px;margin:0 auto;padding-inline:16px}
 header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
 h1{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.05;font-weight:700}
-header p{margin:4px 0 0;opacity:.85;font-size:14px}
+header p{margin:4px 0 0;color:var(--mut);font-size:14px}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
 button,.btn{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-within{outline:3px solid #ffb000;outline-offset:2px}
 button.pri{background:var(--cob);border-color:var(--cob);color:#fff}
-header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
-header button.pri{background:#fff;color:var(--cob);border-color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.pri{background:#2a4fa8;border-color:#2a4fa8}}
+:root[data-theme=dark] button.pri{background:#2a4fa8;border-color:#2a4fa8}
 button.danger{color:var(--neg);border-color:var(--neg)}
 .btn input{display:none}
 nav{border-bottom:1px solid var(--line);background:var(--zone)}
@@ -68,7 +73,7 @@ h2{margin:0;font-size:22px;line-height:1.1}
 .panel{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px}
 dialog{border:0;border-radius:12px;padding:0;width:min(980px,96vw);max-height:94vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(5,10,30,.55)}
-.dh{background:var(--cob);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
+.dh{border-bottom:3px solid var(--gold);background:var(--cob);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
 .dh h2{color:#fff}
 .dh button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 form .body{padding:16px 18px;display:grid;gap:16px}
@@ -86,13 +91,13 @@ legend{font:700 15px "Space Grotesk",sans-serif;color:var(--cobt);padding:0 6px}
 </head>
 <body>
 <header><div class="in">
- <div><h1>Bliss Tours &amp; Travels</h1><p>Daybook: bookings, customer receipts and payments</p></div>
+ <div class="brand"><img src="icons/logo.png" alt="Bliss Tours and Travels logo" width="500" height="380"><div><h1>Bliss Tours &amp; Travels</h1><p>Daybook: bookings, customer receipts and payments</p></div></div>
  <div class="acts">
   <button class="pri" id="newBtn" type="button">+ New entry</button>
   <button id="csvBtn" type="button">Export CSV</button>
   <button id="copyBtn" type="button">Copy CSV</button>
   <button id="bakBtn" type="button">Backup</button>
-  <label class="btn" style="color:#fff;border-color:rgba(255,255,255,.45);background:transparent">Restore<input id="restore" type="file" accept=".json,application/json"></label>
+  <label class="btn">Restore<input id="restore" type="file" accept=".json,application/json"></label>
  </div>
 </div></header>
 <nav><div class="in" role="tablist">

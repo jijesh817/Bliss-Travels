@@ -113,3 +113,4 @@ How it works:
 
 - `index.html` – the app
 - `apps-script/Code.gs` – the Google Sheet script that stores the shared entries
+- `icons/` – the Bliss logo (cut out of the Diwali poster), the browser tab icon and the phone home-screen icon
